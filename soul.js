@@ -122,7 +122,7 @@
     const on = current();
     card.insertAdjacentHTML('afterbegin',
       `<div class="ubar"><a href="https://ivana-dicarlo.pages.dev/" target="_blank" rel="noopener">${I.who} ↗</a>` +
-      `<span class="others">${I.others}: ${OTHER.map(([t, u]) => `<a href="${u}">${t} ↗</a>`).join(' · ')}</span></div>` +
+      `<span class="others">${I.others}: ${OTHER.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join(' · ')}</span></div>` +
       `<header class="topbar"><a class="brand" href="${BASE}index.html">soul</a><nav>` +
       SECS.map((f, i) => `<a href="${BASE}${f}"${i === on ? ' class="on"' : ''}>${I.secs[i]}</a>`).join('') + '</nav></header>');
     if (!opts.noFooter) card.insertAdjacentHTML('beforeend', `<div class="footer">${I.footer}</div>`);
