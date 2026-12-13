@@ -5,37 +5,35 @@
   <title>soul</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/png" href="/soul/soulfavicon.png?v=20261102" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="/soul/soulfavicon_dark.png?v=20261102" media="(prefers-color-scheme: dark)">
-  <link rel="apple-touch-icon" sizes="180x180" href="/soul/apple-touch-icon.png?v=20261102">
+  <link rel="icon" type="image/png" href="/soul/soulfavicon.png?v=20261213" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="/soul/soulfavicon_dark.png?v=20261213" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="/soul/apple-touch-icon.png?v=20261213">
   <link rel="manifest" href="/soul/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="soul.css?v=20261120">
-  <script src="soul.js?v=20261120b"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="soul.css?v=20261213">
+  <script src="soul.js?v=20261213"></script>
 </head>
 <body>
 <main class="card home" id="card">
-<div class="intro">
-<img class="avatar" src="assets/avatar.png" alt="a dove" width="88" height="88">
-<h1 class="name">soul</h1>
-<p class="bio">// a digital devotional journal<br>// bible verses, prayers and what they mean to me</p>
-<div class="socials"><a class="chip" href="https://www.instagram.com/thesouldevotional/" target="_blank" rel="noopener">instagram</a><a class="chip" href="https://www.tiktok.com/@thesouldevotional" target="_blank" rel="noopener">tiktok</a><a class="chip" href="https://t.me/ivana_tg" target="_blank" rel="noopener">telegram</a><a class="chip ghost" href="https://thesouldevotional.github.io/soul-it/">it</a></div>
+<section class="hero"><h1>soul</h1><div class="side">
+<p class="bio">a digital devotional journal: bible verses, prayers and what they mean to me.</p>
+<div class="socials"><a class="chip" href="https://www.instagram.com/thesouldevotional/" target="_blank" rel="noopener">instagram</a><a class="chip" href="https://www.tiktok.com/@thesouldevotional" target="_blank" rel="noopener">tiktok</a><a class="chip ghost" href="https://thesouldevotional.github.io/soul-it/">it</a></div>
 <div class="search">
 <input type="text" id="search-input" placeholder="search a word" autocomplete="off" spellcheck="false">
 <div class="results"><div class="status"><span id="search-status"></span><span id="search-clear" style="display:none"><a href="#" id="search-clear-link">clear</a></span></div><div id="search-results"></div></div>
 <input type="text" id="semantic-input" placeholder="search by meaning" autocomplete="off" spellcheck="false">
 <div class="results"><div class="status"><span id="semantic-status"></span><span id="semantic-clear" style="display:none"><a href="#" id="semantic-clear-link">clear</a></span></div><div id="semantic-results"></div></div>
 </div>
-<a class="tile tile-who p-rods" href="https://ivana-dicarlo.pages.dev/" target="_blank" rel="noopener"><span class="badge" aria-hidden="true">↗</span><span class="tag">who writes here: Ivana</span></a>
-<div class="other">other projects: <a href="https://thinkingcapsules.github.io/">thinking capsules</a> · <a href="https://anthology-lab.github.io/">anthology-lab</a> · <a href="https://ordinary-light.github.io/">ordinary light</a></div>
-</div>
-<div class="main">
-<div class="glabel">read</div>
-<div class="grid"><a class="tile tile-hero p-hero" href="archive.html"><span class="badge" aria-hidden="true">↗</span><span class="tag">bible verses and prayers</span></a><a class="tile p-dawn" href="all-verses-archive.html"><span class="badge" aria-hidden="true">↗</span><span class="tag">all verses<span class="count" id="count-verses"></span></span></a><a class="tile p-plum" href="all-prayers-archive.html"><span class="badge" aria-hidden="true">↗</span><span class="tag">all prayers<span class="count" id="count-prayers"></span></span></a><a class="tile p-night" href="saints.html"><span class="badge" aria-hidden="true">↗</span><span class="tag">saints<span class="count" id="count-saints"></span></span></a><a class="tile p-fog" href="all-commonplace-archive.html"><span class="badge" aria-hidden="true">↗</span><span class="tag">commonplace<span class="count" id="count-commonplace"></span></span></a><a class="tile p-rods" href="books-of-the-bible.html"><span class="badge" aria-hidden="true">↗</span><span class="tag">books of the bible</span></a></div>
-<div class="glabel">guides</div>
+</div></section>
+<div class="band"><a class="tile p-hero" href="archive.html"><span class="tag">bible verses and prayers</span></a><a class="tile p-dawn" href="all-verses-archive.html"><span class="tag">all verses<span class="count" id="count-verses"></span></span></a><a class="tile p-plum" href="all-prayers-archive.html"><span class="tag">all prayers<span class="count" id="count-prayers"></span></span></a><a class="tile p-night" href="saints.html"><span class="tag">saints<span class="count" id="count-saints"></span></span></a><a class="tile p-fog" href="all-commonplace-archive.html"><span class="tag">commonplace<span class="count" id="count-commonplace"></span></span></a><a class="tile p-rods" href="books-of-the-bible.html"><span class="tag">books of the bible</span></a></div>
+<div class="duo">
+<div id="latest"></div>
+<div class="gbox">
+<div class="sec-h" id="guides"><h2>guides</h2><span class="n">(5)</span></div>
 <div class="guides"><a class="grow" href="path-for-the-skeptical.html"><span class="gname">a path for the skeptical</span><span class="gdesc">six questions for anyone who isn't sure yet</span></a><a class="grow" href="post.html?p=guides/how-to-read-the-bible.txt"><span class="gname">how to read the bible</span><span class="gdesc">a suggested reading order through scripture</span></a><a class="grow" href="post.html?p=guides/prayer-paths.txt"><span class="gname">prayer paths</span><span class="gdesc">prayers to follow through the day and in specific moments</span></a><a class="grow" href="post.html?p=guides/fasting.txt"><span class="gname">fasting</span><span class="gdesc">what it is, why it helps, where scripture talks about it</span></a><a class="grow" href="the-rosary.html"><span class="gname">the rosary</span><span class="gdesc">how to pray it step by step, with all the mysteries</span></a></div>
+</div>
 </div>
 </main>
 <script>
@@ -400,6 +398,6 @@ self.onmessage = async (e) => {
   loadCount("saints.html", "saints", "count-saints");
 })();
 </script>
-<script>Soul.finish(document.getElementById('card'));</script>
+<script>Soul.home();</script>
 </body>
 </html>

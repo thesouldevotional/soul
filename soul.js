@@ -21,7 +21,9 @@
       subVerses: /-verses$/, subPrayers: /-prayers$/,
       mineLine: /^↳ written by me\s*$/, favLine: /^↳ one of my favorites\s*$/,
       langs: { la: 'latin', en: 'english', it: 'italian' },
-      other: 'en', otherLang: 'it'
+      other: 'en', otherLang: 'it',
+      who: 'who writes here: Ivana', others: 'other projects', latest: 'latest verses',
+      secs: ['verses', 'prayers', 'commonplace', 'saints', 'books']
     },
     it: {
       tips: { refl: 'ha una riflessione', mine: 'scritta da me', fav: 'una delle mie preferite' },
@@ -35,9 +37,17 @@
       subVerses: /-versetti$/, subPrayers: /-preghiere$/,
       mineLine: /^↳ scritta da me\s*$/, favLine: /^↳ una delle mie preferite\s*$/,
       langs: { la: 'latino', en: 'inglese', it: 'italiano' },
-      other: 'it', otherLang: 'en'
+      other: 'it', otherLang: 'en',
+      who: 'chi scrive qui: Ivana', others: 'altri progetti', latest: 'ultimi versetti',
+      secs: ['versetti', 'preghiere', 'citazioni', 'santi', 'libri']
     }
   }[LANG];
+
+  // site root, from this script's own address (the standalone commonplace pages sit one folder down)
+  const BASE = document.currentScript ? new URL('.', document.currentScript.src).href : '';
+  const SECS = ['all-verses-archive.html', 'all-prayers-archive.html', 'all-commonplace-archive.html', 'saints.html', 'books-of-the-bible.html'];
+  const ON_TYPE = { bible: 0, prayers: 1, commonplace: 2, saints: 3, 'what-is-it': 4 };
+  const OTHER = [['thinking capsules', 'https://thinkingcapsules.github.io/'], ['anthology lab', 'https://anthology-lab.github.io/'], ['ordinary light', 'https://ordinary-light.github.io/']];
 
   const PAL = { bible: 'tea', prayers: 'plum', commonplace: 'fog', saints: 'night', 'what-is-it': 'rods', guides: 'dawn' };
   const SYM = { refl: '¶', mine: '✎', fav: '☆' };
@@ -87,13 +97,38 @@
   const chip = (href, label) => `<a class="chip" href="${href}">${esc(label)}</a>`;
   const langChip = (href, label) => `<a class="chip ghost" href="${href}">${esc(label)}</a>`;
 
-  // ---------- page finishing: theme toggle, symbol labels on tap, hash jump ----------
+  // which section of the top bar the page belongs to
+  function current() {
+    const file = location.pathname.split('/').pop() || 'index.html';
+    const i = SECS.indexOf(file);
+    if (i >= 0) return i;
+    if (/\/commonplace\/[^/]+\.html$/.test(location.pathname)) return 2;
+    const t = (new URLSearchParams(location.search).get('p') || '').split('/')[0];
+    return t in ON_TYPE ? ON_TYPE[t] : -1;
+  }
+
+  // ---------- page finishing: strip and top bar, page body, theme toggle, symbol labels on tap ----------
   function finish(card, opts) {
     opts = opts || {};
+    if (!card.classList.contains('home')) {
+      // banner and back-links stay full width; everything else goes into the padded body
+      const pg = document.createElement('div'); pg.className = 'pg';
+      const ban = card.querySelector(':scope > .banner');
+      const path = ban && ban.nextElementSibling && ban.nextElementSibling.matches('nav.nav') ? ban.nextElementSibling : null;
+      if (path) path.classList.add('path');
+      [...card.childNodes].forEach(n => { if (n !== ban && n !== path) pg.appendChild(n); });
+      card.appendChild(pg);
+    }
+    const on = current();
+    card.insertAdjacentHTML('afterbegin',
+      `<div class="ubar"><a href="https://ivana-dicarlo.pages.dev/" target="_blank" rel="noopener">${I.who} ↗</a>` +
+      `<span class="others">${I.others}: ${OTHER.map(([t, u]) => `<a href="${u}">${t} ↗</a>`).join(' · ')}</span></div>` +
+      `<header class="topbar"><a class="brand" href="${BASE}index.html">soul</a><nav>` +
+      SECS.map((f, i) => `<a href="${BASE}${f}"${i === on ? ' class="on"' : ''}>${I.secs[i]}</a>`).join('') + '</nav></header>');
     if (!opts.noFooter) card.insertAdjacentHTML('beforeend', `<div class="footer">${I.footer}</div>`);
     const tt = document.createElement('button');
     tt.className = 'theme-toggle'; tt.type = 'button'; tt.setAttribute('aria-label', 'theme');
-    card.prepend(tt);
+    card.querySelector('.topbar').appendChild(tt);
     const cur = () => root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const paint = () => { tt.textContent = cur() === 'dark' ? '☀' : '☾'; };
     paint();
@@ -438,13 +473,16 @@
     draw();
   }
 
+  // two formats: "title * | <a>ref</a>" (title in the text) or "<a>title *</a> | <a>Book ref</a>" (markers inside the link)
+  function verseRow(r) {
+    const viaText = cleanTitle(r.rest);
+    const mk = { refl: r.mk.refl || /\s\*$/.test(r.a), mine: r.mk.mine || /\s✎/.test(r.a), fav: r.mk.fav || /\s☆/.test(r.a) };
+    return viaText ? { href: r.href, ref: r.a, title: viaText, mk } : { href: r.href, ref: r.others[0] ? r.others[0].text : '', title: cleanTitle(r.a), mk };
+  }
+
   function allVerses() {
     const card = document.getElementById('card');
-    const rows = flatRows().map(r => {
-      // two formats: "title * | <a>ref</a>" (title in the text) or "<a>title</a> * | <a>Book ref</a>"
-      const viaText = cleanTitle(r.rest);
-      return viaText ? { href: r.href, ref: r.a, title: viaText, mk: r.mk } : { href: r.href, ref: r.others[0] ? r.others[0].text : '', title: r.a, mk: r.mk };
-    });
+    const rows = flatRows().map(verseRow);
     card.insertAdjacentHTML('beforeend', legend(['refl']) + rows.map(rowHTML).join(''));
     finish(card);
   }
@@ -507,5 +545,21 @@
     return card;
   }
 
-  window.Soul = { LANG, I, esc, sym, legend, rowHTML, finish, bindSyms, post, archive, allPrayers, allVerses, simpleList, books, legacy, renderPost };
+  // ---------- home: the latest verses, read from the all-verses page ----------
+  function home() {
+    const card = document.getElementById('card');
+    finish(card);
+    const box = document.getElementById('latest');
+    if (!box) return;
+    fetch('all-verses-archive.html').then(r => r.text()).then(html => {
+      const pre = new DOMParser().parseFromString(html, 'text/html').getElementById('data');
+      const lines = pre ? pre.innerHTML.split('\n') : [];
+      const rows = lines.filter(l => /^↳ /.test(l) && /href="post\.html\?p=/.test(l)).map(parseRow).filter(Boolean).map(verseRow);
+      box.innerHTML = `<a class="sec-h" href="all-verses-archive.html"><h2>${I.latest}</h2><span class="n">(${rows.length})</span></a>` +
+        `<div class="latest">${rows.slice(0, 7).map(rowHTML).join('')}</div>`;
+      bindSyms(box);
+    }).catch(() => {});
+  }
+
+  window.Soul = { LANG, I, esc, sym, legend, rowHTML, finish, bindSyms, post, archive, allPrayers, allVerses, simpleList, books, legacy, renderPost, home };
 })();
