@@ -265,6 +265,7 @@ a.sec-h:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; t
   .lrow { grid-template-columns: 1fr auto; }
   .lrow .lref { grid-column: 1 / -1; }
   .lrow > :only-child, .lrow .ltitle:first-child { grid-column: 1; }
+  .latest .lrow { grid-template-columns: 1fr auto; }
   .filters select { flex-basis: 100%; border-right: 0; border-bottom: 1px solid var(--rule); }
   .home .hero { grid-template-columns: 1fr; }
   .home .side { border-left: 0; border-top: 1px solid var(--rule); }
