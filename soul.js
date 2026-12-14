@@ -226,24 +226,37 @@
     const flushQ = () => { if (q) { out += `<div class="quote">${hang(closeMark(q.join('\n')))}</div>`; q = null; } };
     const flushB = () => { if (buf.length) { out += `<div class="text">${hang(closeMark(buf.join('\n')))}</div>`; buf = []; } };
     const flush = () => { flushB(); flushQ(); };
-    // facing translations: "§ la" names the original's language, "⫽ en: text" lines are a stanza's translations,
-    // shown in cards beside it (side by side on wide screens, below on phones)
+    // facing translations: "§ la" names the original's language, "⫽ en: text" lines are a stanza's translations;
+    // the original reads straight through, each full translation is closed below it behind its own button.
+    // "→ title" lines split a file into several prayers, each with its own anchor, listed in a menu on top
     if (body.some(l => /^⫽ /.test(l))) {
       let orig = '';
-      const st = []; let cur = [];
+      const secs = [{ title: '', st: [] }]; let cur = [];
+      const endSt = () => { if (cur.length) { secs[secs.length - 1].st.push(cur); cur = []; } };
       for (const l of body) {
         const o = l.match(/^§ ([a-z]{2})\s*$/);
         if (o) { orig = o[1]; continue; }
-        if (!l.trim()) { if (cur.length) { st.push(cur); cur = []; } } else cur.push(l);
+        if (/^→ /.test(l)) { endSt(); secs.push({ title: l.slice(2).trim(), st: [] }); continue; }
+        if (!l.trim()) endSt(); else cur.push(l);
       }
-      if (cur.length) st.push(cur);
-      for (const s of st) {
+      endSt();
+      const many = secs.filter(x => x.title).length > 0;
+      const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (many) out += `<div class="fmenu">${secs.filter(x => x.title).map(x => `<span class="hg b">* <a href="#${slug(x.title)}">${esc(x.title)}</a></span>`).join('')}</div>`;
+      for (const sec of secs) {
+        if (!sec.st.length && !sec.title) continue;
+        if (sec.title) out += `<h3 class="gh" id="${slug(sec.title)}">${esc(sec.title)}</h3>`;
         const src = [], tr = {};
-        for (const l of s) { const m = l.match(/^⫽ ([a-z]{2}): ?(.*)$/); if (m) (tr[m[1]] = tr[m[1]] || []).push(m[2]); else src.push(l); }
+        for (const s of sec.st) {
+          const ss = [], ts = {};
+          for (const l of s) { const m = l.match(/^⫽ ([a-z]{2}): ?(.*)$/); if (m) (ts[m[1]] = ts[m[1]] || []).push(m[2]); else ss.push(l); }
+          if (ss.length) src.push(ss.join('\n'));
+          for (const k in ts) (tr[k] = tr[k] || []).push(ts[k].join('\n'));
+        }
         const langs = Object.keys(tr).sort((a, b) => (b === LANG) - (a === LANG));
         markOpen = false;
-        out += `<div class="facing"><div class="text">${orig && s === st[0] ? `<span class="flabel">${esc(I.langs[orig] || orig)}</span>` : ''}${hang(closeMark(src.map(inline).join('\n')))}</div><div class="side">`;
-        for (const k of langs) { markOpen = false; out += `<div class="fcard"><span class="flabel">${esc(I.langs[k] || k)}</span>${closeMark(tr[k].map(inline).join('\n'))}</div>`; }
+        out += `<div class="facing"><div class="text">${orig && !many ? `<span class="flabel">${esc(I.langs[orig] || orig)}</span>` : ''}${hang(closeMark(src.join('\n\n').split('\n').map(inline).join('\n')))}</div><div class="side">`;
+        for (const k of langs) { markOpen = false; out += `<details class="ftr"><summary>${esc(I.langs[k] || k)}</summary><div class="fcard">${closeMark(tr[k].join('\n\n').split('\n').map(inline).join('\n'))}</div></details>`; }
         out += '</div></div>';
       }
       body = [];

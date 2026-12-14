@@ -212,11 +212,20 @@ a.sec-h:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; t
 .grow .gdesc { display: block; color: var(--mute); font-size: 14px; }
 .home .guides .grow:last-child { border-bottom: 0; }
 
-/* facing translations (e.g. a latin prayer with english and italian beside it) */
-.facing { display: grid; gap: 14px; margin: 0 0 22px; }
+/* facing translations (e.g. a latin prayer): each stanza's translations closed under it, one button per language */
+.facing { margin: 0 0 22px; }
 .facing .flabel { display: block; font: 11px var(--mono); color: var(--acc-text); margin-bottom: 4px; }
-.facing .side { display: flex; flex-direction: column; gap: 8px; }
-.facing .fcard { border: 1px solid var(--soft); padding: 10px 12px; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; }
+.facing .side { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.facing details.ftr { flex: 0 0 auto; }
+.facing details.ftr[open] { flex: 1 1 100%; }
+.facing details.ftr summary { cursor: pointer; list-style: none; display: inline-block; font: 11px var(--mono); color: var(--acc-text); border: 1px solid var(--soft); padding: 3px 9px; }
+.facing details.ftr summary::-webkit-details-marker { display: none; }
+.facing details.ftr summary::before { content: "+ "; }
+.facing details.ftr[open] summary::before { content: "− "; }
+.facing .fcard { margin-top: 6px; border: 1px solid var(--soft); padding: 10px 12px; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; }
+.fmenu { margin: 0 0 8px; }
+.fmenu a { color: var(--acc-text); }
+.pg > .fmenu { max-width: 780px; }
 
 /* ---------- legacy pages (rosary, skeptical, standalone commonplace) ---------- */
 .legacy > pre, .legacy > h3, .legacy > h4, .legacy > details { max-width: 780px; }
@@ -246,7 +255,6 @@ a.sec-h:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; t
   .topbar { display: grid; grid-template-columns: repeat(5, calc(100% / 6)) 1fr 48px; }
   .topbar nav { display: contents; }
   .legacy .q-grid { grid-template-columns: 1.3fr 1fr; gap: 28px; }
-  .facing { grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
 }
 
 /* ---------- phone ---------- */
