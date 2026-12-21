@@ -79,4 +79,4 @@ thomas-aquinas | Thomas Aquinas | feast: January 28 (March 7 traditional calenda
 themes: faith and reason, negative theology / knowing God by unknowing, God as being itself (ipsum esse subsistens), love as an act of will, beauty (wholeness, harmony, radiance), Doctor of the Church, legacy (Thomism, Catholic university curriculum)
 verses: Exodus 3:14 (I AM who I AM)
 prayers: —
-commonplace: faith and medicine
+commonplace: faith and medicine, He became what we are
