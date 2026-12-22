@@ -125,7 +125,7 @@
       `<span class="others">${I.others}: ${OTHER.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join(' · ')}</span></div>` +
       `<header class="topbar"><a class="brand" href="${BASE}index.html">soul</a><nav>` +
       SECS.map((f, i) => `<a href="${BASE}${f}"${i === on ? ' class="on"' : ''}>${I.secs[i]}</a>`).join('') + '</nav></header>');
-    if (!opts.noFooter) card.insertAdjacentHTML('beforeend', `<div class="footer">${I.footer} · <a href="${BASE}privacy.html">privacy</a></div>`);
+    if (!opts.noFooter) card.insertAdjacentHTML('beforeend', `<div class="footer">${I.footer} · <a href="${BASE}privacy.html">privacy</a><br>my texts: <a class="cc" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener"><img src="${BASE}assets/cc/cc.svg" alt=""><img src="${BASE}assets/cc/by.svg" alt=""><img src="${BASE}assets/cc/nc.svg" alt=""><img src="${BASE}assets/cc/sa.svg" alt="">CC BY-NC-SA 4.0</a> · bible verses and quotes belong to their sources</div>`);
     const tt = document.createElement('button');
     tt.className = 'theme-toggle'; tt.type = 'button'; tt.setAttribute('aria-label', 'theme');
     card.querySelector('.topbar').appendChild(tt);

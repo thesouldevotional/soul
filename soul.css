@@ -301,3 +301,9 @@ a.sec-h:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; t
 }
 .legacy > .priv { margin: 22px -28px; }
 @media (max-width: 700px) { .legacy > .priv { margin: 20px calc(-1 * var(--pad)); } }
+
+/* creative commons icons in the footer */
+.footer .cc img { height: 1.25em; width: auto; vertical-align: -.3em; margin-right: 2px; }
+.footer .cc img:last-of-type { margin-right: 5px; }
+:root[data-theme="dark"] .footer .cc img { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .footer .cc img { filter: invert(1); } }
