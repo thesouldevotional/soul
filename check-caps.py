@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Capitalization audit for soul (English) and soul-it (Italian).
+"""Capitalization audit for soul. The italian rules (dio, gesù...) are kept
+from the retired soul-it site, in case it comes back.
 
 Run through check-caps.sh. Hard errors (exit 1):
   1. divine names written lowercase (god, lord, jesus, christ, holy spirit / dio, gesù, cristo, spirito santo) or "LORD"
@@ -17,7 +18,6 @@ import subprocess
 import sys
 
 SOUL = os.path.dirname(os.path.abspath(__file__))
-SOULIT = os.path.join(os.path.dirname(SOUL), 'soul-it')
 CONTENT = ['bible', 'prayers', 'commonplace', 'saints', 'what-is-it', 'guides']
 
 DIVINE = {
@@ -125,7 +125,7 @@ def audit(repo, lang):
 
 def main():
     fail = 0
-    for repo, lang in ((SOUL, 'en'), (SOULIT, 'it')):
+    for repo, lang in ((SOUL, 'en'),):
         if not os.path.isdir(repo):
             print(f'ERROR: {repo} not found')
             return 1
